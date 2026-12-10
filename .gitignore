@@ -1,0 +1,19 @@
+# Dependencies and generated output
+**/node_modules/
+**/.angular/cache/
+**/dist/
+**/coverage/
+**/bin/
+**/obj/
+**/*.pptx
+/Pertemuan 9/package-lock.json
+
+# Local environment and IDE files
+.env
+.env.*
+!.env.example
+.vs/
+**/*.user
+**/*.suo
+.DS_Store
+Thumbs.db
