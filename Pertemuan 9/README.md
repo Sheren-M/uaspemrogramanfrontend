@@ -10,11 +10,11 @@ Web API ASP.NET Core 8, Angular 21, dan MySQL/MariaDB. Pengguna login dengan JWT
 
 ### Database
 
-Jalankan `database/schema.sql` melalui phpMyAdmin atau klien MySQL. **Skrip ini menghapus lalu membuat ulang tabel aplikasi**, sehingga jangan jalankan ulang jika ingin mempertahankan data yang sudah ada.
+Konfigurasi lokal aplikasi menggunakan database `db_menu_privilege_baru`. Pastikan database tersebut sudah berisi tabel aplikasi dan data pengguna.
 
-Jika database sudah dibuat sebelum field metode pembayaran ditambahkan, pilih database `db_menu_privilege` lalu jalankan `database/migration_add_payment_method.sql`. Skrip migrasi ini mempertahankan data transaksi yang sudah ada.
+`database/schema.sql` adalah skrip lama yang menargetkan `db_menu_privilege` dan menghapus lalu membuat ulang tabel di database tersebut. Jangan jalankan skrip itu untuk memperbaiki database baru atau jika ingin mempertahankan data.
 
-Jika database sudah dibuat sebelum tarif PPN transaksi ditambahkan, jalankan `database/migration_add_ppn_persen.sql` pada database `db_menu_privilege`. Tarif PPN setiap transaksi dapat diisi dari 0 sampai 100 persen; nilai awalnya 2,5 persen.
+Jika database baru belum memiliki kolom `metode_pembayaran` atau `ppn_persen`, jalankan migrasi terkait pada database `db_menu_privilege_baru`. Migrasi mempertahankan data transaksi yang sudah ada. Tarif PPN transaksi dapat diisi dari 0 sampai 100 persen; nilai awalnya 2,5 persen.
 
 Koneksi lokal bawaan berada pada `ConnectionStrings:Default` di `backend/MenuApi/appsettings.json`. Jika MySQL memerlukan password, lebih aman atur koneksi melalui environment variable `ConnectionStrings__Default` daripada menyimpan password di Git.
 
